@@ -5,7 +5,7 @@ services:
   #############################
 
   navidrome:
-    image: deluan/navidrome:0.64.2
+    image: deluan/navidrome:0.65.0
     container_name: navidrome
     user: ${PUID:-1000}:${PGID:-1000}
     restart: unless-stopped
