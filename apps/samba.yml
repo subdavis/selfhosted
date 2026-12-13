@@ -1,0 +1,22 @@
+services:
+
+  #############################
+  ## SAMBA (Finder: Cmd-K → smb://<host>/data)
+  #############################
+
+  samba:
+    image: ghcr.io/servercontainers/samba:latest
+    container_name: samba
+    restart: unless-stopped
+    ports:
+      - "445:445"
+    environment:
+      - TZ=${TIME_ZONE}
+      - ACCOUNT_${SAMBA_USER:-data}=${SAMBA_PASSWORD}
+      - UID_${SAMBA_USER:-data}=${PUID:-1000}
+      - SAMBA_GLOBAL_CONFIG_enc=server min protocol = SMB3;smb encrypt = required;map to guest = never
+      - SAMBA_VOLUME_CONFIG_data=[data]; path=/shares/data; valid users = ${SAMBA_USER:-data}; read only = no; vfs objects = fruit streams_xattr; fruit:metadata = stream
+      - AVAHI_DISABLE=1
+      - WSDD2_DISABLE=1
+    volumes:
+      - "${PRIMARY_MOUNT}/data:/shares/data"
